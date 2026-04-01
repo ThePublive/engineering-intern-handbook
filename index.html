@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Engineering Intern Handbook</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+  :root {
+    --bg:#f5f4f0;--bg2:#fff;--bg3:#eceae4;--bg4:#e0ddd6;
+    --border:#d6d3cb;--border2:#c0bdb5;--text:#1a1916;--muted:#706e68;--muted2:#a09e98;--ink:#2c2a26;
+    --accent-bg:#eff6ff;--accent-border:#bfdbfe;--accent-text:#1e40af;
+    --green-bg:#f0fdf4;--green-border:#bbf7d0;--green-text:#166534;
+    --red-bg:#fff1f2;--red-border:#fecdd3;--red-text:#9f1239;
+    --amber-bg:#fffbeb;--amber-border:#fde68a;--amber-text:#92400e;
+    --teal-bg:#f0fdfa;--teal-border:#5eead4;--teal-text:#115e59;
+    --ai-bg:#f5f3ff;--ai-border:#ddd6fe;--ai-text:#5b21b6;
+    --accent:#1d4ed8;--accent2:#2563eb;--green:#15803d;--teal:#0d9488;--amber:#b45309;--coral:#be123c;--pink:#be185d;--ai:#6d28d9;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'IBM Plex Sans',sans-serif;background:var(--bg);color:var(--text);font-size:13.5px;line-height:1.65;}
+  .header{background:#0f172a;color:#fff;padding:44px 52px 36px;position:relative;overflow:hidden;}
+  .header::after{content:'ENG';position:absolute;right:-10px;top:50%;transform:translateY(-50%);font-size:120px;font-weight:700;letter-spacing:-0.04em;color:rgba(255,255,255,0.03);pointer-events:none;font-family:'IBM Plex Mono',monospace;}
+  .badge{display:inline-flex;align-items:center;gap:6px;background:rgba(59,130,246,0.15);border:1px solid rgba(59,130,246,0.3);border-radius:20px;padding:4px 12px;font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#93c5fd;margin-bottom:12px;}
+  h1{font-size:28px;font-weight:600;letter-spacing:-0.02em;line-height:1.2;margin-bottom:8px;color:#fff;}
+  .header-desc{font-size:13px;color:rgba(255,255,255,0.45);max-width:620px;line-height:1.75;}
+  .header-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;}
+  .pill{display:flex;align-items:center;gap:6px;font-size:11px;padding:4px 12px;border-radius:20px;border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.5);}
+  .pill span{width:6px;height:6px;border-radius:50%;display:inline-block;}
+  .nav{display:flex;background:var(--bg2);border-bottom:1px solid var(--border);padding:0 52px;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:100;}
+  .nav::-webkit-scrollbar{display:none;}
+  .nav-item{padding:14px 16px;font-size:11.5px;font-weight:500;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all 0.15s;user-select:none;}
+  .nav-item:hover{color:var(--text);}
+  .nav-item.active{color:#1d4ed8;border-bottom-color:#1d4ed8;}
+  .nav-item.ai-tab{color:rgba(109,40,217,0.65);}
+  .nav-item.ai-tab.active{color:var(--ai);border-bottom-color:var(--ai);}
+  .content{padding:36px 52px;max-width:1100px;}
+  .tab-panel{display:none;}.tab-panel.active{display:block;}
+  .section-title{font-size:20px;font-weight:700;color:var(--ink);margin-bottom:4px;letter-spacing:-0.01em;}
+  .section-sub{font-size:12.5px;color:var(--muted);margin-bottom:26px;}
+  .sep{height:1px;background:var(--border);margin:28px 0;}
+  .callout{padding:14px 18px;border-radius:10px;margin-bottom:20px;font-size:12.5px;line-height:1.75;border-left:3px solid;}
+  .callout-accent{background:var(--accent-bg);border-color:#3b82f6;color:var(--accent-text);}
+  .callout-teal{background:var(--teal-bg);border-color:#14b8a6;color:var(--teal-text);}
+  .callout-amber{background:var(--amber-bg);border-color:#f59e0b;color:var(--amber-text);}
+  .callout-green{background:var(--green-bg);border-color:#22c55e;color:var(--green-text);}
+  .callout-coral{background:var(--red-bg);border-color:#f43f5e;color:var(--red-text);}
+  .callout-ai{background:var(--ai-bg);border-color:#8b5cf6;color:var(--ai-text);}
+  .card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px 20px;}
+  .card-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));}
+  .card-num{font-size:22px;font-weight:700;font-family:'IBM Plex Mono',monospace;color:var(--accent);margin-bottom:6px;opacity:0.55;}
+  .card-title{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:6px;}
+  .card-desc{font-size:12px;color:var(--muted);line-height:1.7;}
+  .week-block{display:grid;grid-template-columns:68px 1fr;margin-bottom:10px;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--bg2);transition:border-color 0.15s;}
+  .week-block:hover{border-color:var(--border2);}
+  .week-num-col{background:var(--bg3);border-right:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px 0;}
+  .wk-label{font-size:8px;font-family:'IBM Plex Mono',monospace;color:var(--muted2);text-transform:uppercase;letter-spacing:0.12em;}
+  .wk-num{font-size:22px;font-weight:700;font-family:'IBM Plex Mono',monospace;line-height:1;margin-top:2px;}
+  .week-body{padding:14px 18px;}
+  .week-title{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:2px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .week-focus{font-size:11px;color:var(--muted);margin-bottom:8px;}
+  .week-tasks{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;}
+  .chip{font-size:11px;padding:3px 10px;border-radius:6px;background:var(--bg3);border:1px solid var(--border);color:var(--muted);}
+  .chip-ai{background:var(--ai-bg);border-color:var(--ai-border);color:var(--ai);}
+  .deliver-row{display:flex;align-items:flex-start;gap:7px;font-size:11.5px;margin-top:6px;}
+  .deliver-label{font-size:8.5px;font-weight:600;text-transform:uppercase;letter-spacing:0.09em;color:var(--muted2);white-space:nowrap;margin-top:2px;flex-shrink:0;font-family:'IBM Plex Mono',monospace;}
+  .deliver-text{color:var(--muted);}
+  .tag{font-size:9px;font-weight:600;padding:2px 8px;border-radius:5px;text-transform:uppercase;letter-spacing:0.06em;}
+  .tag-accent{background:var(--accent-bg);color:var(--accent-text);}
+  .tag-green{background:var(--green-bg);color:var(--green-text);}
+  .tag-amber{background:var(--amber-bg);color:var(--amber-text);}
+  .tag-ai{background:var(--ai-bg);color:var(--ai-text);}
+  .phase-row{display:flex;align-items:center;gap:10px;margin:22px 0 12px;}
+  .phase-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+  .phase-text{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;}
+  .phase-line{flex:1;height:1px;background:var(--border);}
+  .phase-wk{font-size:10px;color:var(--muted2);font-family:'IBM Plex Mono',monospace;}
+  .tech-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:12px;}
+  .tech-header{display:grid;grid-template-columns:52px 1fr auto;align-items:center;padding:14px 18px;border-bottom:1px solid var(--border);gap:14px;background:var(--bg3);}
+  .tech-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;font-family:'IBM Plex Mono',monospace;flex-shrink:0;border:1px solid var(--border);background:var(--bg2);}
+  .tech-name{font-size:13px;font-weight:600;color:var(--ink);}
+  .tech-desc{font-size:11px;color:var(--muted);}
+  .tech-body{padding:14px 18px;display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .tech-block-title{font-size:9.5px;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted2);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border);}
+  .rule-item{display:flex;align-items:flex-start;gap:8px;padding:4px 0;font-size:11.5px;border-bottom:1px solid var(--bg3);}
+  .rule-item:last-child{border-bottom:none;}
+  .ri-icon{font-size:10px;color:var(--muted2);flex-shrink:0;margin-top:2px;}
+  .ri-text{color:var(--muted);flex:1;}
+  .ai-tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:10px;margin:16px 0;}
+  .ai-tool-card{background:var(--bg2);border:1px solid var(--ai-border);border-radius:12px;padding:16px;transition:border-color 0.15s;}
+  .ai-tool-card:hover{border-color:#c4b5fd;}
+  .ai-tool-icon{font-size:22px;margin-bottom:8px;}
+  .ai-tool-name{font-size:12.5px;font-weight:600;color:var(--ink);margin-bottom:4px;}
+  .ai-tool-desc{font-size:11px;color:var(--muted);line-height:1.65;}
+  .ai-tool-tag{font-size:9px;font-weight:600;padding:2px 7px;border-radius:4px;background:var(--ai-bg);color:var(--ai);border:1px solid var(--ai-border);margin-top:8px;display:inline-block;text-transform:uppercase;letter-spacing:0.07em;}
+  .code-block{background:#0f172a;border:1px solid var(--border);border-radius:10px;padding:14px 18px;font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:1.7;overflow-x:auto;margin:10px 0;color:#e2e8f0;}
+  .c-good{color:#86efac;}.c-bad{color:#fca5a5;}.c-comment{color:#475569;}.c-neutral{color:#93c5fd;}
+  .eval-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin:16px 0;}
+  .eval-cell{background:var(--bg2);padding:18px;}
+  .eval-module{font-size:9.5px;color:var(--muted2);font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:0.09em;margin-bottom:4px;}
+  .eval-title-s{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:4px;}
+  .eval-weight{font-size:22px;font-weight:700;font-family:'IBM Plex Mono',monospace;color:var(--accent);}
+  .eval-desc{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.6;}
+  .template-box{background:var(--bg2);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin:14px 0;}
+  .template-header{padding:10px 16px;background:var(--bg3);border-bottom:1px solid var(--border);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted2);}
+  .template-body{padding:14px 18px;}
+  .template-line{display:flex;gap:12px;padding:7px 0;font-size:12.5px;border-bottom:1px solid var(--bg3);align-items:flex-start;}
+  .template-line:last-child{border-bottom:none;}
+  .tl-key{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--muted2);width:130px;flex-shrink:0;margin-top:1px;}
+  .tl-val{color:var(--muted);flex:1;}
+  .dont-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;}
+  .dont-item{display:flex;align-items:flex-start;gap:9px;background:var(--red-bg);border:1px solid var(--red-border);border-radius:10px;padding:12px 14px;font-size:12px;color:var(--red-text);}
+  .dont-x{font-size:13px;font-weight:700;flex-shrink:0;color:var(--coral);}
+  .do-item{display:flex;align-items:flex-start;gap:9px;background:var(--green-bg);border:1px solid var(--green-border);border-radius:10px;padding:12px 14px;font-size:12px;color:var(--green-text);}
+  .do-check{font-size:13px;font-weight:700;flex-shrink:0;color:var(--green);}
+  .priority-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:24px;}
+  .priority-cell{padding:14px 16px;}
+  .week-cal{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:20px;}
+  .wc-cell{background:var(--bg2);padding:14px 12px;}
+  .wc-day{font-size:9px;font-weight:600;color:var(--muted2);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:6px;font-family:'IBM Plex Mono',monospace;}
+  .wc-title{font-size:12px;font-weight:600;color:var(--ink);margin-bottom:4px;}
+  .wc-desc{font-size:11px;color:var(--muted);}
+  @media(max-width:700px){
+    .content,.header{padding-left:20px;padding-right:20px;}
+    .nav{padding:0 20px;}
+    .eval-grid,.dont-grid,.card-grid,.tech-body,.priority-bar,.week-cal{grid-template-columns:1fr;}
+    .ai-tool-grid{grid-template-columns:1fr 1fr;}
+  }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="badge">&#9670; Engineering Intern &middot; Cohort Handbook</div>
+  <h1>Your 10-Week Engineering Intern Program</h1>
+  <p class="header-desc">You're here to build something real — from a raw problem statement to a live deployed product. This handbook tells you what's expected week by week, how to use AI tools to move faster, and how you'll be evaluated.</p>
+  <div class="header-pills">
+    <div class="pill"><span style="background:#3b82f6;"></span>10 weeks &middot; 3 phases</div>
+    <div class="pill"><span style="background:#14b8a6;"></span>Greenfield project &mdash; your decisions</div>
+    <div class="pill"><span style="background:#34d399;"></span>Modern full-stack</div>
+    <div class="pill"><span style="background:#a855f7;"></span>AI-first workflow encouraged</div>
+    <div class="pill"><span style="background:#fbbf24;"></span>Zero existing codebase</div>
+  </div>
+</div>
+
+<div class="nav">
+  <div class="nav-item active" onclick="switchTab('welcome')">Start Here</div>
+  <div class="nav-item" onclick="switchTab('curriculum')">10-Week Curriculum</div>
+  <div class="nav-item" onclick="switchTab('techstack')">Tech Stack</div>
+  <div class="nav-item ai-tab" onclick="switchTab('aitools')">&#10022; AI Tools</div>
+  <div class="nav-item" onclick="switchTab('daily')">Daily Rituals</div>
+  <div class="nav-item" onclick="switchTab('standards')">Standards</div>
+  <div class="nav-item" onclick="switchTab('donts')">Dos &amp; Don'ts</div>
+  <div class="nav-item" onclick="switchTab('evaluation')">Evaluation</div>
+</div>
+
+<div class="content">
+
+<!-- START HERE -->
+<div class="tab-panel active" id="tab-welcome">
+  <div class="section-title">Welcome, Engineering Intern.</div>
+  <div class="section-sub">Read this fully on Day 1. Keep it open every week.</div>
+  <div class="callout callout-accent"><strong>Your role:</strong> You receive a problem statement — 1 to 2 lines. From there, you research it, write a PRD, design your system, build a working product, deploy it live, and present your decisions — all independently. No hand-holding. No existing codebase. No team to lean on during the build.</div>
+  <div class="callout callout-amber"><strong>Why this structure:</strong> At the end of 10 weeks, TBD evaluates whether you join one of our engineering pods. The best signal isn't a test — it's watching you own a problem end-to-end and ship something real.</div>
+  <div class="callout callout-ai"><strong>&#10022; AI is part of the toolkit — use it intentionally.</strong> Cursor, Claude Code, N8N, LangChain — use them to move faster. What matters is that you understand everything you ship. "The AI wrote it" is not an explanation — it's a red flag. Know what you built, why it works, and where you'd change it.</div>
+  <div class="sep"></div>
+  <div class="section-title" style="font-size:15px;">The 8 things that matter most</div>
+  <div class="card-grid" style="margin-top:14px;margin-bottom:24px;">
+    <div class="card"><div class="card-num">01</div><div class="card-title">Design before you code</div><div class="card-desc">Your HLD must be complete and shared with TBD before you open your code editor. Architecture decisions upfront save days of rework.</div></div>
+    <div class="card"><div class="card-num">02</div><div class="card-title">Push code every single day</div><div class="card-desc">Daily commits — even WIP branches — keep your work visible and safe. Your commit history is part of your evaluation.</div></div>
+    <div class="card"><div class="card-num">03</div><div class="card-title">Use AI — but understand what you build</div><div class="card-desc">Use Cursor, Claude, N8N freely. But if TBD asks why you made a technical decision and you say "AI suggested it" — that's not an answer. Know what you built and why.</div></div>
+    <div class="card"><div class="card-num">04</div><div class="card-title">Try 30–40 min before asking</div><div class="card-desc">Debugging independently is a core skill. Try yourself, then try AI tools, then reach out with what you tried, the full error, and the relevant code.</div></div>
+    <div class="card"><div class="card-num">05</div><div class="card-title">Document every decision</div><div class="card-desc">Why that database? Why that API structure? Why did you cut that feature? Post in Slack or Notion. A decision without documentation didn't happen.</div></div>
+    <div class="card"><div class="card-num">06</div><div class="card-title">Connect with the team in Week 1</div><div class="card-desc">Meet everyone — coffee, a walk, a casual chat. No formal meetings needed. These connections matter more than you'd expect.</div></div>
+    <div class="card"><div class="card-num">07</div><div class="card-title">Leaves go through Zoho People</div><div class="card-desc">Message TBD on Slack first — then apply on Zoho People. At least 1 day in advance for planned leave.</div></div>
+    <div class="card"><div class="card-num">08</div><div class="card-title">Book time before interrupting anyone</div><div class="card-desc">Everyone is in deep work. Calendar invite with context before expecting anyone's time. No walk-ups or instant-reply Slack pings.</div></div>
+  </div>
+  <div class="callout callout-green"><strong>Making mistakes is completely fine.</strong> What matters is that you catch them early and say so. Handling mistakes openly is one of the strongest signals of a good engineer.</div>
+</div>
+
+<!-- CURRICULUM -->
+<div class="tab-panel" id="tab-curriculum">
+  <div class="section-title">Your 10-Week Program</div>
+  <div class="section-sub">Three phases. Think it through, build it properly, deliver it confidently.</div>
+  <div class="callout callout-accent">Use our tech stack — <strong>Python / Django, Node.js, PostgreSQL, MongoDB, React, Next.js, AWS Lambda, Git</strong> — choose what fits your project. Add AI tools throughout. When you join a pod after Week 10, you'll already know the tools.</div>
+
+  <div class="phase-row"><div class="phase-dot" style="background:var(--accent);"></div><div class="phase-text" style="color:var(--accent);">Phase 1 — Think</div><div class="phase-line"></div><div class="phase-wk">Weeks 1–3</div></div>
+  <div class="callout callout-accent" style="margin-bottom:14px;">Don't rush this phase. The quality of your HLD determines the quality of everything you build. Use AI to accelerate research — but write your own PRD and HLD from your own thinking.</div>
+
+  <div class="week-block">
+    <div class="week-num-col"><div class="wk-label">Week</div><div class="wk-num" style="color:var(--accent);">01</div></div>
+    <div class="week-body">
+      <div class="week-title">Problem Research + Team Connect <span class="tag tag-accent">M01</span></div>
+      <div class="week-focus">You receive a problem statement — 1–2 lines only. Research the domain, understand users, and connect with every team member informally this week.</div>
+      <div class="week-tasks">
+        <span class="chip">Understand the problem domain deeply</span>
+        <span class="chip">Identify who has this problem and what they currently do</span>
+        <span class="chip">Research 3+ existing solutions — actually try them</span>
+        <span class="chip">Identify the gap and opportunity</span>
+        <span class="chip">Write 5 specific assumptions</span>
+        <span class="chip">Connect with every team member informally</span>
+        <span class="chip chip-ai">&#10022; Use Claude for research acceleration</span>
+      </div>
+      <div class="deliver-row"><span class="deliver-label">Submit Friday &rarr;</span><span class="deliver-text">Research doc: problem statement, 2 user personas, competitive analysis, gap identified, 5 assumptions</span></div>
+    </div>
+  </div>
+
+  <div class="week-block">
+    <div class="week-num-col"><div class="wk-label">Week</div><div class="wk-num" style="color:var(--accent);">02</div></div>
+    <div class="week-body">
+      <div class="week-title">PRD Writing <span class="tag tag-accent">M02</span></div>
+      <div class="week-focus">Turn research into a product spec. This is your contract — what you're committing to build.</div>
+      <div class="week-tasks">
+        <span class="chip">Write 5–8 user stories</span>
+        <span class="chip">Define MVP — what's IN and explicitly OUT</span>
+        <span class="chip">Write 3 measurable success metrics</span>
+        <span class="chip">Draw user flow in Figma</span>
+        <span class="chip">List edge cases the product must handle</span>
+        <span class="chip chip-ai">&#10022; Use Figma Make or Google Stitch for rapid wireframing</span>
+      </div>
+      <div class="deliver-row"><span class="deliver-label">Submit Friday &rarr;</span><span class="deliver-text">PRD: user stories, MVP scope table, success metrics, Figma wireframe or flow, edge cases</span></div>
+    </div>
+  </div>
+
+  <div class="week-block">
+    <div class="week-num-col"><div class="wk-label">Week</div><div class="wk-num" style="color:var(--accent);">03</div></div>
+    <div class="week-body">
+      <div class="week-title">HLD &mdash; Tech Design &amp; Architecture <span class="tag tag-accent">M03</span></div>
+      <div class="week-focus">Design the full technical system. Most critical document you'll write. Await TBD approval before Week 4 — no exceptions.</div>
+      <div class="week-tasks">
+        <span class="chip">Choose stack with written rationale</span>
+        <span class="chip">Draw system architecture diagram</span>
+        <span class="chip">Design full data schema / models</span>
+        <span class="chip">List all API endpoints with request/response</span>
+        <span class="chip">Write 3 technical risks with mitigations</span>
+        <span class="chip">Week-by-week build plan for W4&ndash;W8</span>
+        <span class="chip chip-ai">&#10022; Note where AI tools will assist your build</span>
+      </div>
+      <div class="deliver-row"><span class="deliver-label">Submit Friday &rarr;</span><span class="deliver-text">HLD: architecture diagram, schema, API list, stack rationale, risks, build plan. <strong>Await TBD approval before coding.</strong></span></div>
+    </div>
+  </div>
+
+  <div class="phase-row" style="margin-top:24px;"><div class="phase-dot" style="background:var(--green);"></div><div class="phase-text" style="color:var(--green);">Phase 2 — Build</div><div class="phase-line"></div><div class="phase-wk">Weeks 4–8</div></div>
+  <div class="callout callout-green" style="margin-bottom:14px;"><strong>Daily commits are mandatory from Day 1 of this phase.</strong> Use AI tools to move faster — but review every line before it goes into your repo. If you diverge from your HLD, document it and tell TBD.</div>
+
+  <div class="week-block">
+    <div class="week-num-col"><div class="wk-label">Week</div><div class="wk-num" style="color:var(--green);">04</div></div>
+    <div class="week-body">
+      <div class="week-title">Foundation &amp; Setup <span class="tag tag-green">M04</span></div>
+      <div class="week-focus">No features yet. Project scaffold, database schema, environment config, README. Get the foundation right.</div>
+      <div class="week-tasks">
+        <span class="chip">Project scaffold + folder structure</span>
+        <span class="chip">Database connected + models from HLD schema</span>
+        <span class="chip">Migrations / seed scripts run cleanly</span>
+        <span class="chip">.env + .env.example &mdash; never commit secrets</span>
+        <span class="chip">README: description, setup steps, how to run</span>
+        <span class="chip">Daily commits from today</span>
+        <span class="chip chip-ai">&#10022; Cursor for scaffold generation &mdash; review all output</span>
+      </div>
+      <div class="deliver-row"><span class="deliver-label">Submit Friday &rarr;</span><span class="deliver-text">GitHub repo + app runs locally + README complete + HLD change log (if any divergence)</span></div>
+    </div>
+  </div>
+
+  <div class="week-block">
+    <div class="week-num-col"><div class="wk-label">Week</div><div class="wk-num" style="color:var(--green);">05</div></div>
+    <div class="week-body">
+      <div class="week-title">Core Backend &mdash; APIs &amp; Logic <span class="tag tag-green">M05</span></div>
+      <div class="week-focus">Build the backend for the primary user flow. API-first. Test your endpoints before building any frontend.</div>
+      <div class="week-tasks">
+        <span class="chip">Core API endpoints working &mdash; GET, POST, PUT, DELETE</span>
+        <span class="chip">Authentication implemented</span>
+        <span class="chip">Business logic in clean, testable functions</span>
+        <span class="chip">Test endpoints with Postman or curl</span>
+        <span class="chip">Unit tests started for core logic</span>
+        <span class="chip">Written weekly update to TBD</span>
+        <span class="chip chip-ai">&#10022; Use AI for boilerplate &mdash; test every generated endpoint yourself</span>
+      </div>
+      <div class="deliver-row"><span class="deliver-label">Submit Friday &rarr;</span><span class="deliver-text">Working API + Postman/curl examples + test file started + written update to TBD</span></div>
+    </div>
+  </div>
+
+  <div class="week-block">
+    <div class="week-num-col"><div class="wk-label">Week</div><div class="wk-num" style="color:var(--green);">06</div></div>
+    <div class="week-body">
+      <div class="week-title">Frontend &mdash; Core UI <span class="tag tag-green">M05 cont.</span></div>
+      <div class="week-focus">Build the React / Next.js frontend connected to your backend. Primary user flow should work end-to-end by Friday.</div>
+      <div class="week-tasks">
+        <span class="chip">Core pages and components built</span>
+        <span class="chip">Connected to backend &mdash; primary flow works</span>
+        <span class="chip">Basic error states handled in UI</span>
+        <span class="chip">Design screens in Figma before coding complex UI</span>
+        <span class="chip">Scope change log updated</span>
+        <span class="chip chip-ai">&#10022; Figma Make / Google Stitch for UI generation &mdash; refine output</span>
+      </div>
+      <div class="deliver-row"><span class="deliver-label">Submit Friday &rarr;</span><span class="deliver-text">Full stack working end-to-end for primary flow + Figma designs (if used) + scope change log</span></div>
+    </div>
+  </div>
+
+  <div class="week-block">
+    <div class="week-num-col"><div class="wk-label">Week</div><div class="wk-num" style="color:var(--green);">07</div></div>
+    <div class="week-body">
+      <div class="week-title">Edge Cases, Tests &amp; Deploy <span class="tag tag-green">M05 cont.</span></div>
+      <div class="week-focus">Remaining features, all PRD edge cases, tests, and a live deployed URL. Get it to where a stranger can use it.</div>
+      <div class="week-tasks">
+        <span class="chip">Remaining in-scope features from PRD</span>
+        <span class="chip">All edge cases from PRD handled</span>
+        <span class="chip">Test suite for critical paths</span>
+        <span class="chip">Deploy backend (Railway / Render / Lambda) + frontend (Vercel)</span>
+        <span class="chip">Walk through as a real user &mdash; log every broken thing</span>
+        <span class="chip">API documentation written for every endpoint</span>
+      </div>
+      <div class="deliver-row"><span class="deliver-label">Submit Friday &rarr;</span><span class="deliver-text">Live deployed URL + test results + API docs + known limitations doc</span></div>
+    </div>
+  </div>
+
+  <div class="week-block">
+    <div class="week-num-col"><div class="wk-label">Week</div><div class="wk-num" style="color:var(--green);">08</div></div>
+    <div class="week-body">
+      <div class="week-title">Buffer, Polish &amp; Documentation <span class="tag tag-green">M05 closes</span></div>
+      <div class="week-focus">Fix bugs, clean code, finalise documentation. No new features. Write a handover guide &mdash; could someone else run this without you?</div>
+      <div class="week-tasks">
+        <span class="chip">Fix bugs from W7 walkthrough</span>
+        <span class="chip">Remove all debug code and dead code</span>
+        <span class="chip">Self-review pass &mdash; naming, structure, readability</span>
+        <span class="chip">Write handover guide</span>
+        <span class="chip">Stable live deployment confirmed</span>
+        <span class="chip">Final README accurate and complete</span>
+      </div>
+      <div class="deliver-row"><span class="deliver-label">Submit Friday &rarr;</span><span class="deliver-text">Stable deployment + handover guide + clean repo + final README + updated API docs</span></div>
+    </div>
+  </div>
+
+  <div class="phase-row" style="margin-top:24px;"><div class="phase-dot" style="background:var(--amber);"></div><div class="phase-text" style="color:var(--amber);">Phase 3 — Deliver</div><div class="phase-line"></div><div class="phase-wk">Weeks 9–10</div></div>
+  <div class="callout callout-amber" style="margin-bottom:14px;">The presentation is not about a perfect product. It's about showing how you think as an engineer — your decisions, your tradeoffs, what you'd change, and how you used AI as a tool throughout the build.</div>
+
+  <div class="week-block">
+    <div class="week-num-col"><div class="wk-label">Week</div><div class="wk-num" style="color:var(--amber);">09</div></div>
+    <div class="week-body">
+      <div class="week-title">Presentation Prep <span class="tag tag-amber">M06</span></div>
+      <div class="week-tasks">
+        <span class="chip">Prepare 20-min walkthrough</span>
+        <span class="chip">Story: Problem &rarr; Research &rarr; Design &rarr; Build &rarr; Demo &rarr; Learnings</span>
+        <span class="chip">Write: decisions you'd change and why</span>
+        <span class="chip chip-ai">&#10022; Write: how you used AI &mdash; what worked, what didn't, where you overrode it</span>
+        <span class="chip">Self-assessment: what felt most natural?</span>
+        <span class="chip">Final clean commit + repo tidy</span>
+      </div>
+      <div class="deliver-row"><span class="deliver-label">Submit Friday &rarr;</span><span class="deliver-text">Presentation + self-assessment + AI usage reflection log + clean repo + live URL confirmed</span></div>
+    </div>
+  </div>
+
+  <div class="week-block">
+    <div class="week-num-col"><div class="wk-label">Week</div><div class="wk-num" style="color:var(--amber);">10</div></div>
+    <div class="week-body">
+      <div class="week-title">Final Presentation <span class="tag tag-amber">M06 closes</span></div>
+      <div class="week-focus">30-min session with TBD &mdash; 20 min walkthrough + live demo, 10 min Q&amp;A.</div>
+      <div class="week-tasks">
+        <span class="chip">Live demo running before the call</span>
+        <span class="chip">Walk through your key decisions &mdash; not just features</span>
+        <span class="chip chip-ai">&#10022; Walk through your AI workflow &mdash; tools, usage, outcomes</span>
+        <span class="chip">Be honest about what you'd change &mdash; it shows maturity</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TECH STACK -->
+<div class="tab-panel" id="tab-techstack">
+  <div class="section-title">Tech Stack</div>
+  <div class="section-sub">The tools you'll use. Learn as you build &mdash; don't wait to finish all resources before starting.</div>
+  <div class="priority-bar">
+    <div class="priority-cell" style="background:var(--green-bg);">
+      <div style="font-size:9.5px;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:var(--green-text);margin-bottom:6px;">Start Week 1</div>
+      <div style="font-size:12px;color:var(--green-text);line-height:2;opacity:0.9;">Python or Node.js &middot; Git &middot; HTML/CSS/JS</div>
+    </div>
+    <div class="priority-cell" style="background:var(--accent-bg);">
+      <div style="font-size:9.5px;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:var(--accent-text);margin-bottom:6px;">During Build (W3&ndash;6)</div>
+      <div style="font-size:12px;color:var(--accent-text);line-height:2;opacity:0.9;">Django or Express &middot; PostgreSQL or MongoDB &middot; React &middot; Next.js</div>
+    </div>
+    <div class="priority-cell" style="background:var(--amber-bg);">
+      <div style="font-size:9.5px;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:var(--amber-text);margin-bottom:6px;">When Needed</div>
+      <div style="font-size:12px;color:var(--amber-text);line-height:2;opacity:0.9;">AWS Lambda &middot; Figma &middot; Testing &middot; Deployment</div>
+    </div>
+  </div>
+
+  <div class="tech-card">
+    <div class="tech-header"><div class="tech-icon" style="background:rgba(52,211,153,0.1);color:var(--green);">Git</div><div><div class="tech-name">Git &amp; GitHub</div><div class="tech-desc">Version control &mdash; every line of code lives here from Day 1</div></div><span class="tag tag-green">Start Day 1</span></div>
+    <div class="tech-body">
+      <div><div class="tech-block-title">What to learn</div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">clone, add, commit, push, pull &mdash; daily workflow</span></div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">Branching &mdash; feature/name, fix/name conventions</span></div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">Conventional commits: feat:, fix:, docs:, test:, refactor:</span></div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">PRs and resolving merge conflicts</span></div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">.gitignore &mdash; never commit .env or secrets</span></div>
+      </div>
+      <div><div class="tech-block-title">Free resources</div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">learngitbranching.js.org &mdash; interactive</span></div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">skills.github.com &mdash; free hands-on</span></div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">git-scm.com/doc &mdash; official reference</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tech-card">
+    <div class="tech-header"><div class="tech-icon" style="background:rgba(124,111,247,0.1);color:var(--accent);">Py</div><div><div class="tech-name">Python &amp; Django</div><div class="tech-desc">Backend language and web framework &mdash; models, APIs, auth, migrations</div></div><span class="tag tag-accent">Backend</span></div>
+    <div class="tech-body">
+      <div><div class="tech-block-title">What to learn</div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">OOP, type hints, docstrings, PEP 8</span></div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">Django models, migrations, ORM &mdash; queries, relationships</span></div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">DRF &mdash; serializers, viewsets, routers, permissions</span></div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">Token-based authentication</span></div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">Settings management &mdash; base/dev/prod split</span></div>
+      </div>
+      <div><div class="tech-block-title">Free resources</div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">djangoproject.com/start &mdash; official docs</span></div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">django-rest-framework.org &mdash; DRF docs</span></div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">realpython.com &mdash; practical articles</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tech-card">
+    <div class="tech-header"><div class="tech-icon" style="background:rgba(52,211,153,0.1);color:var(--green);">Nd</div><div><div class="tech-name">Node.js &amp; Express</div><div class="tech-desc">JavaScript runtime for backend &mdash; REST APIs, middleware, async patterns</div></div><span class="tag tag-green">Backend</span></div>
+    <div class="tech-body">
+      <div><div class="tech-block-title">What to learn</div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">Node modules, npm, package.json</span></div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">Express.js &mdash; routing, middleware, error handling</span></div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">Async/await and promise patterns</span></div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">REST API design &mdash; routes, controllers, services</span></div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">dotenv for config management</span></div>
+      </div>
+      <div><div class="tech-block-title">Free resources</div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">nodejs.org/docs &mdash; official docs</span></div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">expressjs.com &mdash; Express docs</span></div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">javascript.info &mdash; modern JS foundation</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tech-card">
+    <div class="tech-header"><div class="tech-icon" style="background:rgba(92,143,255,0.1);color:var(--accent2);">Rx</div><div><div class="tech-name">React + Next.js</div><div class="tech-desc">Frontend framework &mdash; components, state, routing, SSR, deployment</div></div><span class="tag tag-accent">Frontend</span></div>
+    <div class="tech-body">
+      <div><div class="tech-block-title">What to learn</div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">React &mdash; components, props, state, hooks (useState, useEffect, useContext)</span></div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">Fetching data from your backend API</span></div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">Next.js &mdash; App Router, file-based routing, layouts</span></div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">SSR vs SSG &mdash; when each makes sense</span></div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">Deploying to Vercel (free)</span></div>
+      </div>
+      <div><div class="tech-block-title">Free resources</div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">react.dev &mdash; official docs (excellent)</span></div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">nextjs.org/learn &mdash; built-in tutorial</span></div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">theodinproject.com &mdash; free full curriculum</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tech-card">
+    <div class="tech-header"><div class="tech-icon" style="background:rgba(45,212,191,0.1);color:var(--teal);">PG</div><div><div class="tech-name">PostgreSQL</div><div class="tech-desc">Relational database &mdash; structured data, relationships, transactions</div></div><span class="tag" style="background:rgba(45,212,191,0.1);color:var(--teal);">Database</span></div>
+    <div class="tech-body">
+      <div><div class="tech-block-title">What to learn</div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">SQL &mdash; SELECT, INSERT, UPDATE, DELETE, JOINs</span></div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">Schema design &mdash; normalisation, primary/foreign keys</span></div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">Indexes &mdash; when and why to add them</span></div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">ORM patterns &mdash; Django ORM or Prisma</span></div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">N+1 problem and how to avoid it</span></div>
+      </div>
+      <div><div class="tech-block-title">Free resources</div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">sqlzoo.net &mdash; interactive SQL practice</span></div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">postgresql.org/docs &mdash; official reference</span></div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">mode.com/sql-tutorial &mdash; free course</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tech-card">
+    <div class="tech-header"><div class="tech-icon" style="background:rgba(52,211,153,0.1);color:var(--green);">Mg</div><div><div class="tech-name">MongoDB</div><div class="tech-desc">Document database &mdash; flexible schema, JSON docs, fast iteration</div></div><span class="tag tag-green">Database</span></div>
+    <div class="tech-body">
+      <div><div class="tech-block-title">What to learn</div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">Collections and documents vs tables and rows</span></div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">CRUD operations &mdash; find, insertOne, updateOne, deleteOne</span></div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">Schema design &mdash; embedding vs referencing</span></div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">Mongoose ODM with Node.js</span></div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">When MongoDB fits better than PostgreSQL</span></div>
+      </div>
+      <div><div class="tech-block-title">Free resources</div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">learn.mongodb.com &mdash; free MongoDB University</span></div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">mongoosejs.com &mdash; Mongoose docs</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tech-card">
+    <div class="tech-header"><div class="tech-icon" style="background:rgba(251,191,36,0.1);color:var(--amber);">&lambda;</div><div><div class="tech-name">AWS Lambda</div><div class="tech-desc">Serverless compute &mdash; event-driven functions, no server management</div></div><span class="tag tag-amber">When Needed</span></div>
+    <div class="tech-body">
+      <div><div class="tech-block-title">What to learn</div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">What serverless means and when Lambda makes sense</span></div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">Writing Lambda handlers in Python or Node.js</span></div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">Event triggers &mdash; API Gateway, S3, EventBridge</span></div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">Environment variables and cold start awareness</span></div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">Deploying &mdash; AWS Console or Serverless Framework basics</span></div>
+      </div>
+      <div><div class="tech-block-title">Free resources</div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">docs.aws.amazon.com/lambda &mdash; official docs</span></div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">serverless.com/framework &mdash; deploy faster</span></div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">AWS free tier &mdash; 1M Lambda requests/month free</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tech-card">
+    <div class="tech-header"><div class="tech-icon" style="background:rgba(244,114,182,0.1);color:var(--pink);">Fg</div><div><div class="tech-name">Figma</div><div class="tech-desc">Design tool &mdash; wireframes, UI design, prototyping, design-to-code</div></div><span class="tag" style="background:rgba(244,114,182,0.12);color:var(--pink);">Design</span></div>
+    <div class="tech-body">
+      <div><div class="tech-block-title">What to learn</div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">Frames, components, and auto-layout</span></div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">Wireframing your PRD user flows</span></div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">Prototyping &mdash; linking screens for demos</span></div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">Figma Make &mdash; AI-assisted UI generation from prompts</span></div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">Dev Mode &mdash; inspect designs for CSS/layout values</span></div>
+      </div>
+      <div><div class="tech-block-title">Free resources</div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">figma.com/learn &mdash; official lessons</span></div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">figma.com/make &mdash; AI UI generation</span></div>
+        <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">Community templates &mdash; free starter files</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AI TOOLS -->
+<div class="tab-panel" id="tab-aitools">
+  <div class="section-title" style="color:var(--ai);">&#10022; AI Tools for Exploration</div>
+  <div class="section-sub">You're expected to experiment with these tools throughout the program. How you use AI is part of how you'll be evaluated.</div>
+  <div class="callout callout-ai"><strong>The expectation:</strong> Use AI tools to build faster, research smarter, and unblock yourself. What matters is that you understand everything you ship. <em>"The AI wrote it"</em> is not an explanation &mdash; it's a red flag. Know what you built, why it works, and how you'd change it.</div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--ai-border);border-radius:12px;overflow:hidden;margin-bottom:28px;">
+    <div style="background:var(--bg2);padding:16px;">
+      <div style="font-size:9.5px;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:var(--ai);margin-bottom:8px;">For building code</div>
+      <div style="font-size:12px;color:var(--muted);line-height:2;">Cursor &middot; Claude Code &middot; Kilo AI &middot; Antigravity</div>
+    </div>
+    <div style="background:var(--bg2);padding:16px;">
+      <div style="font-size:9.5px;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:var(--ai);margin-bottom:8px;">For automation &amp; agents</div>
+      <div style="font-size:12px;color:var(--muted);line-height:2;">N8N &middot; Langflow &middot; LangChain &middot; LangGraph &middot; Composio &middot; CrewAI</div>
+    </div>
+    <div style="background:var(--bg2);padding:16px;">
+      <div style="font-size:9.5px;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:var(--ai);margin-bottom:8px;">For design &amp; thinking</div>
+      <div style="font-size:12px;color:var(--muted);line-height:2;">Figma Make &middot; Google Stitch &middot; Claude</div>
+    </div>
+  </div>
+
+  <div class="ai-tool-grid">
+    <div class="ai-tool-card"><div class="ai-tool-icon">&#9999;&#65039;</div><div class="ai-tool-name">Figma Make</div><div class="ai-tool-desc">Generate UI components and screens from plain text prompts inside Figma. Prototype your PRD wireframes in minutes.</div><div class="ai-tool-tag">Design</div></div>
+    <div class="ai-tool-card"><div class="ai-tool-icon">&#9000;&#65039;</div><div class="ai-tool-name">Claude Code</div><div class="ai-tool-desc">Agentic coding by Anthropic. Works in your terminal &mdash; understands your whole codebase, writes and edits files, runs tests autonomously.</div><div class="ai-tool-tag">Build</div></div>
+    <div class="ai-tool-card"><div class="ai-tool-icon">&#128640;</div><div class="ai-tool-name">Antigravity</div><div class="ai-tool-desc">AI-powered developer tool for accelerating builds. Explore what it does &mdash; bring your findings back to share with the team.</div><div class="ai-tool-tag">Build</div></div>
+    <div class="ai-tool-card"><div class="ai-tool-icon">&#128433;&#65039;</div><div class="ai-tool-name">Cursor</div><div class="ai-tool-desc">AI-first code editor. Inline generation, chat with your codebase, context-aware autocomplete. Recommended as your primary IDE for this program.</div><div class="ai-tool-tag">Build</div></div>
+    <div class="ai-tool-card"><div class="ai-tool-icon">&#129523;</div><div class="ai-tool-name">Google Stitch</div><div class="ai-tool-desc">Google's AI-first UI design tool. Generate and iterate on interfaces with natural language &mdash; great for frontend design phase.</div><div class="ai-tool-tag">Design</div></div>
+    <div class="ai-tool-card"><div class="ai-tool-icon">&#9889;</div><div class="ai-tool-name">Kilo AI</div><div class="ai-tool-desc">AI coding assistant with deep IDE integration. Compare with Cursor, find what fits your workflow, and document the difference.</div><div class="ai-tool-tag">Build</div></div>
+    <div class="ai-tool-card"><div class="ai-tool-icon">&#128172;</div><div class="ai-tool-name">Claude</div><div class="ai-tool-desc">Use for research, architecture thinking, PRD drafts, debugging logic, and explaining concepts. Pair with Claude Code for full terminal workflows.</div><div class="ai-tool-tag">Think</div></div>
+    <div class="ai-tool-card"><div class="ai-tool-icon">&#128279;</div><div class="ai-tool-name">N8N</div><div class="ai-tool-desc">Open-source workflow automation. Connect APIs, trigger actions, build pipelines visually. Great for internal tools and automating repetitive tasks fast.</div><div class="ai-tool-tag">Automate</div></div>
+    <div class="ai-tool-card"><div class="ai-tool-icon">&#127754;</div><div class="ai-tool-name">Langflow + LangChain + LangGraph</div><div class="ai-tool-desc">Build AI pipelines and agents. Langflow is visual, LangChain is the Python framework, LangGraph adds state machines for complex multi-step agents.</div><div class="ai-tool-tag">Agents</div></div>
+    <div class="ai-tool-card"><div class="ai-tool-icon">&#128268;</div><div class="ai-tool-name">Composio</div><div class="ai-tool-desc">Connect AI agents to 150+ apps and APIs with managed auth. Use when your project needs AI to take real actions in external tools.</div><div class="ai-tool-tag">Agents</div></div>
+    <div class="ai-tool-card"><div class="ai-tool-icon">&#129302;</div><div class="ai-tool-name">CrewAI</div><div class="ai-tool-desc">Multi-agent AI framework. Build teams of agents that collaborate on complex tasks &mdash; great for automation and research pipeline projects.</div><div class="ai-tool-tag">Agents</div></div>
+  </div>
+
+  <div class="sep"></div>
+  <div style="font-size:15px;font-weight:600;color:var(--ink);margin-bottom:12px;">How to log your AI usage</div>
+  <div class="callout callout-ai">Start logging from Week 1. You'll present this in Week 10. A running Notion page or Slack thread is enough &mdash; doesn't need to be formal.</div>
+  <div class="template-box" style="border-color:var(--ai-border);">
+    <div class="template-header" style="color:var(--ai);">AI Usage Log &mdash; Update as you go</div>
+    <div class="template-body">
+      <div class="template-line"><div class="tl-key">Tool used</div><div class="tl-val">Which AI tool? (Cursor, Claude, N8N, LangChain, etc.)</div></div>
+      <div class="template-line"><div class="tl-key">What for</div><div class="tl-val">Code generation, debugging, research, design, automation, architecture thinking?</div></div>
+      <div class="template-line"><div class="tl-key">What worked</div><div class="tl-val">What did the AI do well? How much did it accelerate you?</div></div>
+      <div class="template-line"><div class="tl-key">What didn't work</div><div class="tl-val">Wrong code, bad suggestions? What did you catch and override?</div></div>
+      <div class="template-line"><div class="tl-key">What I learned</div><div class="tl-val">Did using AI teach you something about prompting, or when not to use it?</div></div>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;">
+    <div class="do-item"><span class="do-check">&#10003;</span><div><strong>Scaffold fast with AI</strong> &mdash; get a working base quickly, then customise and understand every part.</div></div>
+    <div class="do-item"><span class="do-check">&#10003;</span><div><strong>Use AI as a thinking partner</strong> &mdash; "What are the tradeoffs of this API design?" is a great Claude prompt.</div></div>
+    <div class="do-item"><span class="do-check">&#10003;</span><div><strong>Use AI to unblock faster</strong> &mdash; paste the error into Claude before booking TBD's time.</div></div>
+    <div class="do-item"><span class="do-check">&#10003;</span><div><strong>Review every AI diff</strong> &mdash; use Cursor to generate, read the diff, understand exactly what changed.</div></div>
+    <div class="dont-item"><span class="dont-x">&#10007;</span><div><strong>Don't commit AI code you don't understand.</strong> Read every line. If you can't explain it, don't ship it.</div></div>
+    <div class="dont-item"><span class="dont-x">&#10007;</span><div><strong>Never paste credentials into AI tools.</strong> API keys, DB URLs, secrets &mdash; keep them out of prompts entirely.</div></div>
+  </div>
+</div>
+
+<!-- DAILY RITUALS -->
+<div class="tab-panel" id="tab-daily">
+  <div class="section-title">Daily &amp; Weekly Rituals</div>
+  <div class="section-sub">These apply every working day. Non-negotiable throughout all 10 weeks.</div>
+  <div style="font-size:14px;font-weight:600;color:var(--ink);margin-bottom:10px;">Every Day &mdash; EOD Slack Update</div>
+  <div class="template-box">
+    <div class="template-header">EOD Update Template &mdash; post before closing your laptop</div>
+    <div class="template-body">
+      <div class="template-line"><div class="tl-key">Done today</div><div class="tl-val">What you actually completed &mdash; specific, not "working on X"</div></div>
+      <div class="template-line"><div class="tl-key">Code pushed</div><div class="tl-val">Branch name + brief description of commit(s)</div></div>
+      <div class="template-line"><div class="tl-key">AI used</div><div class="tl-val">Which tool, what for, one thing that worked or didn't (brief)</div></div>
+      <div class="template-line"><div class="tl-key">Blockers</div><div class="tl-val">What's stopping you? What did you try? Write "None" if clear.</div></div>
+      <div class="template-line"><div class="tl-key">Learnings</div><div class="tl-val">One thing you understood better today &mdash; technical or product</div></div>
+      <div class="template-line"><div class="tl-key">Tomorrow</div><div class="tl-val">Specific plan &mdash; not "continue working on X"</div></div>
+    </div>
+  </div>
+  <div class="callout callout-coral" style="margin-top:6px;"><strong>Bad:</strong> "Working on the API. Will push tomorrow." &nbsp;|&nbsp; <strong>Good:</strong> "Done: POST /api/tickets with auth middleware. Pushed: feature/ticket-api. AI: Cursor for serializer scaffold &mdash; found 1 logic bug in error handling, fixed it. Blockers: token refresh unclear. Learnings: understood JWT expiry better. Tomorrow: token refresh + unit tests."</div>
+  <div class="sep"></div>
+  <div style="font-size:14px;font-weight:600;color:var(--ink);margin-bottom:12px;">Weekly Rhythm</div>
+  <div class="week-cal">
+    <div class="wc-cell"><div class="wc-day">Monday</div><div class="wc-title">Check-in with TBD</div><div class="wc-desc">30 min. Review deliverable feedback. Set week focus. Clear blockers.</div></div>
+    <div class="wc-cell"><div class="wc-day">Tue&ndash;Wed</div><div class="wc-title">Deep work</div><div class="wc-desc">Research, build, design. EOD updates + daily commits. Use AI tools actively.</div></div>
+    <div class="wc-cell"><div class="wc-day">Thursday</div><div class="wc-title">Review prep</div><div class="wc-desc">Review your own work before TBD does. Clean code, check docs, review AI output.</div></div>
+    <div class="wc-cell"><div class="wc-day">Friday</div><div class="wc-title">Submit deliverable</div><div class="wc-desc">Weekly deliverable submitted. EOD includes submission link.</div></div>
+    <div class="wc-cell"><div class="wc-day">Weekend</div><div class="wc-title">TBD reviews async</div><div class="wc-desc">Feedback shared before Monday check-in.</div></div>
+  </div>
+  <div class="sep"></div>
+  <div style="font-size:14px;font-weight:600;color:var(--ink);margin-bottom:10px;">The 30&ndash;40 Minute Rule</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;">
+    <div style="background:rgba(52,211,153,0.06);border:1px solid rgba(52,211,153,0.15);border-radius:12px;padding:14px 16px;">
+      <div style="font-size:9.5px;font-weight:600;color:var(--green);text-transform:uppercase;letter-spacing:0.09em;margin-bottom:8px;">When stuck &mdash; the sequence</div>
+      <div class="rule-item"><span class="ri-icon" style="color:var(--green);">1</span><span class="ri-text">Try yourself for 30&ndash;40 min &mdash; read error, check docs</span></div>
+      <div class="rule-item"><span class="ri-icon" style="color:var(--green);">2</span><span class="ri-text">Paste into Claude or Cursor &mdash; let AI take a shot</span></div>
+      <div class="rule-item"><span class="ri-icon" style="color:var(--green);">3</span><span class="ri-text">Still blocked? Calendar invite to TBD with context</span></div>
+      <div class="rule-item"><span class="ri-icon" style="color:var(--green);">4</span><span class="ri-text">Come with: what you tried, AI output, full error, code snippet</span></div>
+    </div>
+    <div style="background:rgba(248,113,113,0.06);border:1px solid rgba(248,113,113,0.14);border-radius:12px;padding:14px 16px;">
+      <div style="font-size:9.5px;font-weight:600;color:var(--coral);text-transform:uppercase;letter-spacing:0.09em;margin-bottom:8px;">Don't do this</div>
+      <div class="rule-item"><span class="ri-icon" style="color:var(--coral);">&#10007;</span><span class="ri-text" style="color:#fca5a5;">Ping TBD instantly without trying yourself first</span></div>
+      <div class="rule-item"><span class="ri-icon" style="color:var(--coral);">&#10007;</span><span class="ri-text" style="color:#fca5a5;">Accept AI output you don't understand or haven't tested</span></div>
+      <div class="rule-item"><span class="ri-icon" style="color:var(--coral);">&#10007;</span><span class="ri-text" style="color:#fca5a5;">Struggle silently for hours &mdash; flag it in EOD</span></div>
+    </div>
+  </div>
+  <div style="font-size:14px;font-weight:600;color:var(--ink);margin-bottom:10px;">Leave Policy</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+    <div style="background:rgba(52,211,153,0.06);border:1px solid rgba(52,211,153,0.14);border-radius:12px;padding:14px 16px;">
+      <div style="font-size:9.5px;font-weight:600;color:var(--green);text-transform:uppercase;letter-spacing:0.09em;margin-bottom:8px;">Correct process</div>
+      <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">Message TBD on Slack first</span></div>
+      <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">Apply on Zoho People once acknowledged</span></div>
+      <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">At least 1 day in advance for planned leave</span></div>
+    </div>
+    <div style="background:rgba(248,113,113,0.06);border:1px solid rgba(248,113,113,0.14);border-radius:12px;padding:14px 16px;">
+      <div style="font-size:9.5px;font-weight:600;color:var(--coral);text-transform:uppercase;letter-spacing:0.09em;margin-bottom:8px;">Don't do this</div>
+      <div class="rule-item"><span class="ri-icon" style="color:var(--coral);">&#10007;</span><span class="ri-text" style="color:#fca5a5;">Apply on Zoho without telling TBD first</span></div>
+      <div class="rule-item"><span class="ri-icon" style="color:var(--coral);">&#10007;</span><span class="ri-text" style="color:#fca5a5;">Same-morning Slack message as only notice</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- STANDARDS -->
+<div class="tab-panel" id="tab-standards">
+  <div class="section-title">Coding &amp; Work Standards</div>
+  <div class="section-sub">Professional norms. These are evaluated &mdash; not optional. Apply to everything you write, including AI-generated code you commit.</div>
+  <div style="font-size:14px;font-weight:600;color:var(--ink);margin-bottom:10px;">Git Branch &amp; Commit Naming</div>
+  <div class="code-block">
+<span class="c-comment"># Branch naming</span>
+<span class="c-good">feature/user-authentication</span>
+<span class="c-good">feature/ticket-list-api</span>
+<span class="c-good">fix/login-null-error</span>
+<span class="c-bad">my-branch &nbsp; test123 &nbsp; wip &nbsp; main-copy</span>
+
+<span class="c-comment"># Commit messages &mdash; conventional commits</span>
+<span class="c-good">feat: add JWT authentication to login endpoint</span>
+<span class="c-good">fix: handle null user in profile response</span>
+<span class="c-good">test: add unit tests for ticket classifier</span>
+<span class="c-good">docs: add API documentation for ticket endpoint</span>
+<span class="c-bad">updated code &nbsp; fix &nbsp; working now &nbsp; asdf</span>
+</div>
+  <div class="sep"></div>
+  <div style="font-size:14px;font-weight:600;color:var(--ink);margin-bottom:10px;">Environment Config</div>
+  <div class="code-block">
+<span class="c-comment"># .env &mdash; NEVER commit. Always in .gitignore.</span>
+<span class="c-neutral">DATABASE_URL=postgres://localhost:5432/myapp</span>
+<span class="c-neutral">MONGODB_URI=mongodb://localhost/myapp</span>
+<span class="c-neutral">SECRET_KEY=your-secret-here</span>
+
+<span class="c-comment"># .env.example &mdash; ALWAYS commit with placeholder values</span>
+<span class="c-good">DATABASE_URL=postgres://localhost:5432/your_db_name</span>
+<span class="c-good">MONGODB_URI=mongodb://localhost/your_db_name</span>
+<span class="c-good">SECRET_KEY=your-secret-key-here</span>
+</div>
+  <div class="sep"></div>
+  <div class="card-grid">
+    <div class="card"><div style="font-size:10px;font-weight:700;color:var(--ai);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">AI-generated code rules</div>
+      <div class="rule-item"><span class="ri-icon" style="color:var(--green);">&#10003;</span><span class="ri-text">Read every line before committing &mdash; understand it</span></div>
+      <div class="rule-item"><span class="ri-icon" style="color:var(--green);">&#10003;</span><span class="ri-text">Test it &mdash; AI frequently makes subtle logic errors</span></div>
+      <div class="rule-item"><span class="ri-icon" style="color:var(--coral);">&#10007;</span><span class="ri-text" style="color:#fca5a5;">Never commit code you can't explain</span></div>
+      <div class="rule-item"><span class="ri-icon" style="color:var(--coral);">&#10007;</span><span class="ri-text" style="color:#fca5a5;">Never paste credentials into AI prompts</span></div>
+    </div>
+    <div class="card"><div style="font-size:10px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">Code quality</div>
+      <div class="rule-item"><span class="ri-icon" style="color:var(--green);">&#10003;</span><span class="ri-text">Specific, descriptive names &mdash; no abbreviations</span></div>
+      <div class="rule-item"><span class="ri-icon" style="color:var(--green);">&#10003;</span><span class="ri-text">One function, one job &mdash; split anything over ~20 lines</span></div>
+      <div class="rule-item"><span class="ri-icon" style="color:var(--green);">&#10003;</span><span class="ri-text">Docstrings / JSDoc on all functions</span></div>
+      <div class="rule-item"><span class="ri-icon" style="color:var(--green);">&#10003;</span><span class="ri-text">Type hints (Python) or types (TypeScript)</span></div>
+    </div>
+    <div class="card"><div style="font-size:10px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">Git hygiene</div>
+      <div class="rule-item"><span class="ri-icon" style="color:var(--green);">&#10003;</span><span class="ri-text">Pull before starting work each day</span></div>
+      <div class="rule-item"><span class="ri-icon" style="color:var(--green);">&#10003;</span><span class="ri-text">Review your own diff before committing</span></div>
+      <div class="rule-item"><span class="ri-icon" style="color:var(--coral);">&#10007;</span><span class="ri-text" style="color:#fca5a5;">Commit commented-out code blocks</span></div>
+      <div class="rule-item"><span class="ri-icon" style="color:var(--coral);">&#10007;</span><span class="ri-text" style="color:#fca5a5;">Force push to shared branches</span></div>
+    </div>
+    <div class="card"><div style="font-size:10px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">Documentation</div>
+      <div class="rule-item"><span class="ri-icon" style="color:var(--green);">&#10003;</span><span class="ri-text">Every API endpoint documented: method, URL, auth, request, response, errors</span></div>
+      <div class="rule-item"><span class="ri-icon" style="color:var(--green);">&#10003;</span><span class="ri-text">Notion task tracker updated daily &mdash; tasks, decisions log, scope changes</span></div>
+      <div class="rule-item"><span class="ri-icon" style="color:var(--green);">&#10003;</span><span class="ri-text">README accurate and complete before every deliverable</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- DOS AND DONTS -->
+<div class="tab-panel" id="tab-donts">
+  <div class="section-title">Dos &amp; Don'ts</div>
+  <div class="section-sub">Clear rules. Not suggestions.</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px;">
+    <div class="card"><div style="font-size:10px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;">&#10003; Design before coding</div>
+      <div class="rule-item"><span class="ri-icon" style="color:var(--green);">&#10003;</span><span class="ri-text">HLD complete and shared before opening code editor</span></div>
+      <div class="rule-item"><span class="ri-icon" style="color:var(--coral);">&#10007;</span><span class="ri-text" style="color:#fca5a5;">Don't start coding without an approved HLD</span></div>
+    </div>
+    <div class="card"><div style="font-size:10px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;">&#10003; Use AI intentionally</div>
+      <div class="rule-item"><span class="ri-icon" style="color:var(--green);">&#10003;</span><span class="ri-text">Use Cursor, Claude, N8N &mdash; document how and where</span></div>
+      <div class="rule-item"><span class="ri-icon" style="color:var(--coral);">&#10007;</span><span class="ri-text" style="color:#fca5a5;">Don't commit AI code you haven't read and understood</span></div>
+    </div>
+    <div class="card"><div style="font-size:10px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;">&#10003; Daily EOD update</div>
+      <div class="rule-item"><span class="ri-icon" style="color:var(--green);">&#10003;</span><span class="ri-text">Post in Slack every day before closing your laptop</span></div>
+      <div class="rule-item"><span class="ri-icon" style="color:var(--coral);">&#10007;</span><span class="ri-text" style="color:#fca5a5;">Don't give vague updates like "working on the feature"</span></div>
+    </div>
+    <div class="card"><div style="font-size:10px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;">&#10003; Push code daily</div>
+      <div class="rule-item"><span class="ri-icon" style="color:var(--green);">&#10003;</span><span class="ri-text">Push to GitHub every day &mdash; even WIP branches</span></div>
+      <div class="rule-item"><span class="ri-icon" style="color:var(--coral);">&#10007;</span><span class="ri-text" style="color:#fca5a5;">Don't keep code only on your local machine</span></div>
+    </div>
+    <div class="card"><div style="font-size:10px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;">&#10003; Document decisions</div>
+      <div class="rule-item"><span class="ri-icon" style="color:var(--green);">&#10003;</span><span class="ri-text">Post WHY you chose an approach &mdash; including what AI suggested vs what you decided</span></div>
+      <div class="rule-item"><span class="ri-icon" style="color:var(--coral);">&#10007;</span><span class="ri-text" style="color:#fca5a5;">Don't make significant decisions silently</span></div>
+    </div>
+    <div class="card"><div style="font-size:10px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;">&#10003; Connect with team &mdash; Week 1</div>
+      <div class="rule-item"><span class="ri-icon" style="color:var(--green);">&#10003;</span><span class="ri-text">Meet everyone &mdash; coffee, walk, casual chat</span></div>
+      <div class="rule-item"><span class="ri-icon" style="color:var(--coral);">&#10007;</span><span class="ri-text" style="color:#fca5a5;">Don't stay isolated during your 10 weeks</span></div>
+    </div>
+    <div class="card"><div style="font-size:10px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;">&#10003; Book time before asking</div>
+      <div class="rule-item"><span class="ri-icon" style="color:var(--green);">&#10003;</span><span class="ri-text">Calendar invite with context before expecting anyone's time</span></div>
+      <div class="rule-item"><span class="ri-icon" style="color:var(--coral);">&#10007;</span><span class="ri-text" style="color:#fca5a5;">Don't expect instant replies to mid-task pings</span></div>
+    </div>
+    <div class="card"><div style="font-size:10px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;">&#10003; Leaves through Zoho</div>
+      <div class="rule-item"><span class="ri-icon" style="color:var(--green);">&#10003;</span><span class="ri-text">Slack TBD first &rarr; then Zoho People. 1 day notice minimum.</span></div>
+      <div class="rule-item"><span class="ri-icon" style="color:var(--coral);">&#10007;</span><span class="ri-text" style="color:#fca5a5;">Don't apply on Zoho without notifying TBD first</span></div>
+    </div>
+  </div>
+  <div style="font-size:14px;font-weight:600;color:var(--coral);margin-bottom:10px;">Things to genuinely avoid</div>
+  <div class="dont-grid">
+    <div class="dont-item"><span class="dont-x">&#10007;</span><div><strong>Don't go quiet.</strong> If stuck or overwhelmed, say so in EOD. Proactive communication is one of the most valued engineering habits.</div></div>
+    <div class="dont-item"><span class="dont-x">&#10007;</span><div><strong>Don't sit on mistakes.</strong> Flag them early &mdash; the sooner you surface it, the easier to fix. Everyone makes mistakes.</div></div>
+    <div class="dont-item"><span class="dont-x">&#10007;</span><div><strong>Don't add features without checking.</strong> Your PRD is your scope. Want to add something? Quick message to TBD first.</div></div>
+    <div class="dont-item"><span class="dont-x">&#10007;</span><div><strong>Don't nod along if you didn't understand.</strong> Say so &mdash; better to ask again than build the wrong thing for a week.</div></div>
+    <div class="dont-item"><span class="dont-x">&#10007;</span><div><strong>Don't commit AI code you can't explain.</strong> Cursor, Claude Code, any tool &mdash; read every line before it goes in your repo.</div></div>
+    <div class="dont-item"><span class="dont-x">&#10007;</span><div><strong>Don't hard-code credentials.</strong> API keys, DB URLs, secrets &mdash; all in .env. Never in code. Never in AI prompts.</div></div>
+    <div class="dont-item"><span class="dont-x">&#10007;</span><div><strong>Don't leave documentation for the last week.</strong> Update README, Notion, and API docs as you build &mdash; not at the end.</div></div>
+    <div class="dont-item"><span class="dont-x">&#10007;</span><div><strong>Don't forget leave notice.</strong> Slack TBD first, then Zoho People. Simple process, keep it smooth.</div></div>
+  </div>
+</div>
+
+<!-- EVALUATION -->
+<div class="tab-panel" id="tab-evaluation">
+  <div class="section-title">How You'll Be Evaluated</div>
+  <div class="section-sub">6 modules. Your work through Weeks 1&ndash;9 builds 70% of your score. The final presentation is 30%. AI usage runs through M05 and M06.</div>
+  <div class="callout callout-accent">TBD is looking at the full picture &mdash; how you researched the problem, how you designed the system, how you built and documented it, how you used AI as a genuine tool, and how clearly you can talk about your own decisions.</div>
+
+  <div class="eval-grid">
+    <div class="eval-cell"><div class="eval-module">M01 &middot; Week 1</div><div class="eval-title-s">Research Doc</div><div class="eval-weight">10%</div><div class="eval-desc">Problem clarity, persona depth, competitive analysis, gap identified</div></div>
+    <div class="eval-cell"><div class="eval-module">M02 &middot; Week 2</div><div class="eval-title-s">PRD</div><div class="eval-weight">10%</div><div class="eval-desc">User story quality, MVP scope discipline, success metrics, edge cases</div></div>
+    <div class="eval-cell"><div class="eval-module">M03 &middot; Week 3</div><div class="eval-title-s">HLD / Tech Design</div><div class="eval-weight">15%</div><div class="eval-desc">Architecture, schema, API design, stack rationale, risk thinking</div></div>
+    <div class="eval-cell"><div class="eval-module">M04 &middot; Week 4</div><div class="eval-title-s">Foundation</div><div class="eval-weight">10%</div><div class="eval-desc">Repo structure, README, commit discipline, schema implementation</div></div>
+    <div class="eval-cell"><div class="eval-module">M05 &middot; Weeks 5&ndash;8</div><div class="eval-title-s">Build + Documentation</div><div class="eval-weight">25%</div><div class="eval-desc">Feature completion, code quality, tests, API docs, handover guide, deployment, AI leverage</div></div>
+    <div class="eval-cell"><div class="eval-module">M06 &middot; Week 10</div><div class="eval-title-s">Final Presentation</div><div class="eval-weight">30%</div><div class="eval-desc">Decision reasoning, AI usage walkthrough, self-awareness, demo, Q&amp;A quality</div></div>
+  </div>
+
+  <div class="sep"></div>
+  <div class="callout callout-ai">
+    <strong>&#10022; AI Usage &mdash; evaluated inside M05 and M06</strong><br><br>
+    <strong>In M05 (build):</strong> Did you use AI tools to build faster? Did you document where and how? Did you catch AI errors or accept them blindly?<br><br>
+    <strong>In M06 (presentation):</strong> Can you walk through your AI workflow &mdash; which tools, what for, what worked, what didn't, and where you used your own judgment over the AI's suggestion?
+  </div>
+
+  <div class="sep"></div>
+  <div style="font-size:14px;font-weight:600;color:var(--ink);margin-bottom:12px;">AI Evaluation Dimensions</div>
+  <div class="card-grid">
+    <div class="card" style="border-color:var(--ai-border);"><div style="font-size:10px;font-weight:700;color:var(--ai);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">Right tool for the job</div><div style="font-size:12px;color:var(--muted);">Did you pick appropriate tools for each task? Cursor for code, Claude for architecture thinking, N8N for automations, Figma Make for design?</div></div>
+    <div class="card" style="border-color:var(--ai-border);"><div style="font-size:10px;font-weight:700;color:var(--ai);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">Critical review of AI output</div><div style="font-size:12px;color:var(--muted);">Did you test and validate AI output? Did you catch bugs or anti-patterns? This is the clearest signal of engineering judgment.</div></div>
+    <div class="card" style="border-color:var(--ai-border);"><div style="font-size:10px;font-weight:700;color:var(--ai);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">Speed leverage</div><div style="font-size:12px;color:var(--muted);">Did AI help you build meaningfully faster? Can you point to specific moments where a tool compressed hours into minutes?</div></div>
+    <div class="card" style="border-color:var(--ai-border);"><div style="font-size:10px;font-weight:700;color:var(--ai);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">Own your decisions</div><div style="font-size:12px;color:var(--muted);">In Q&amp;A, can you explain every significant decision &mdash; even if AI helped get there? You should be able to defend your architecture without saying "AI decided."</div></div>
+  </div>
+
+  <div class="sep"></div>
+  <div style="font-size:14px;font-weight:600;color:var(--ink);margin-bottom:12px;">Questions you'll be asked in Week 10</div>
+  <div class="card">
+    <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">"Walk me through the hardest decision you made &mdash; technically or product-wise &mdash; and why."</span></div>
+    <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">"Which AI tools did you use, and what was the most useful moment where AI genuinely saved you time?"</span></div>
+    <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">"Show me a place where AI gave you wrong or bad output &mdash; how did you catch it?"</span></div>
+    <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">"What would break first if 100 real users used this today?"</span></div>
+    <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">"Your HLD said X &mdash; you built Y. Why did that change?"</span></div>
+    <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">"Which part of this felt most natural &mdash; research and documentation, or architecture and code?"</span></div>
+    <div class="rule-item"><span class="ri-icon">&rarr;</span><span class="ri-text">"If you rebuilt this from scratch with what you know now, what would you change first?"</span></div>
+  </div>
+</div>
+
+</div>
+<script>
+function switchTab(name) {
+  const tabs = ['welcome','curriculum','techstack','aitools','daily','standards','donts','evaluation'];
+  document.querySelectorAll('.nav-item').forEach((el,i) => el.classList.toggle('active', tabs[i]===name));
+  document.querySelectorAll('.tab-panel').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.nav-item').forEach((el,i) => {
+  const tabs=['welcome','curriculum','techstack','aitools','daily','standards','donts','evaluation'];
+  el.onclick = () => switchTab(tabs[i]);
+});
+</script>
+</body>
+</html>
